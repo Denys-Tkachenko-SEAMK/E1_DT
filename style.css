@@ -30,6 +30,28 @@
 
 * { box-sizing: border-box; }
 
+form {
+  max-width: 35rem; 
+}
+
+form input,
+form textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  padding: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+
+[aria-invalid="true"] {
+  border-color: #b00020;
+  border-left-width: 0.5rem;
+}
+
+.error:empty {
+  display: none;
+}
 
 
 button {
@@ -169,7 +191,7 @@ form{
   flex-direction: column;
   gap: 0.75rem;
   width: 100%;
-  max-width: 100%;
+  max-width: 33rem;
   box-sizing: border-box;
   padding: 0rem;
   margin: 0 auto; 
@@ -197,13 +219,11 @@ nav a {
   }
 
 
-form{
-  gap: 1.9rem;
-  list-style: none;
-  padding: 5rem; 
-  margin: 3rem; 
-
-}
+form {
+    gap: 1rem;
+    padding: 0;
+    margin: 1rem auto;
+  }
 }
 
 nav a:hover {

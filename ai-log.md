@@ -19,5 +19,16 @@ Koska Javaa käytetään myöhemmin, en löytänyt tapaa estää päivämäärä
 
 
 
+## E4
+
+Rakensin listauslohkon uudelleen app.js:ssä tekoälyn avulla. 
+Koodi näytti kamalan sekavalta ja levisi useisiin lohkoihin ennen sen jäsentämistä.
+ Tekoälyä ehdotti myös useita koodin optimointi-ideoita, jotka otin huomioon.
+
+
+Tehtävä vaikutti minusta vaikealta, joten pyysin paljon neuvoja sen suorittamiseen.
+ Pyysin myös yhteenvetoa esityksen pääkohdista ja ideoista.
+
+
 
 

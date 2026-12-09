@@ -66,9 +66,22 @@ button {
   font-size: var(--space-m);
 }
 
+/* news */
+#news article {
+  margin-bottom: var(--space-l);
+  padding-bottom: var(--space-m);
+  border-bottom: 1px solid var(--cont1);
+}
+
+#news article button {
+  margin-top: var(--space-s);
+}
+
 #news article[data-read="true"] {
   opacity: 0.55;
 }
+
+/* news end*/
 
 button:hover {
   background: var(--cont2);

@@ -157,6 +157,38 @@ if (HourStatus && HoursBody) {
 
 
 
+
+// tällä on utiset index sivulla
+const news = document.querySelector('#news');
+const newsbody = document.querySelector('#news-body');
+
+if (news && newsbody) {
+    async function loadnews() {
+
+
+    try {
+      const url = "https://vectorsigma.org/briefer/api/v1/news?customer=4&lang=fi"
+      const data = await fetchJSON(url, (sec) => {
+              newsbody.textContent = `Odotetaan ${sec} s…`;});
+      const items = (data.items ?? []).slice(0, 3);;
+
+      const rows = [];
+
+      for (const item of items) {
+        const article = document.createElement('article');
+        article.dataset.id = item.id;
+      }
+
+    } catch (error) {
+      newsbody.textContent = 'Uutisia ei voitu päivittää.';
+    }
+  }
+
+  loadnews();
+}
+
+
+
 //end index
 
 
@@ -259,6 +291,7 @@ if (contactForm && formStatus) {
     formStatus.textContent = `Kiitos, ${name}! Huoltopyyntösi on valmis.`;
     contactForm.reset();
   });
+
 
 
 

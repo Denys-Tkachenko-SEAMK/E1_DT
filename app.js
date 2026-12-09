@@ -157,36 +157,79 @@ if (HourStatus && HoursBody) {
 
 
 
-
-// tällä on utiset index sivulla
+//index uutisia
 const news = document.querySelector('#news');
 const newsbody = document.querySelector('#news-body');
 
 if (news && newsbody) {
-    async function loadnews() {
+  const READ_NEWS_KEY = 'hakola-read-news';
 
-
+function getReadIds() {
     try {
-      const url = "https://vectorsigma.org/briefer/api/v1/news?customer=4&lang=fi"
-      const data = await fetchJSON(url, (sec) => {
-              newsbody.textContent = `Odotetaan ${sec} s…`;});
-      const items = (data.items ?? []).slice(0, 3);;
+      return JSON.parse(localStorage.getItem(READ_NEWS_KEY)) ?? [];
+    } catch {
+      return [];
+    }
+  }
 
-      const rows = [];
+  function saveReadId(id) {
+    const readIds = getReadIds();
+    if (!readIds.includes(id)) {
+      readIds.push(id);
+      localStorage.setItem(READ_NEWS_KEY, JSON.stringify(readIds));
+    }
+  }
+
+async function loadNews() {
+    try {
+      const url = new URL('https://vectorsigma.org/briefer/api/v1/news');
+      url.searchParams.set('customer', 4);
+      url.searchParams.set('lang', 'fi');
+
+      const data = await fetchJSON(url);
+      const items = (data.items ?? []).slice(0, 3);
+      const readIds = getReadIds();
+      const articles = [];
 
       for (const item of items) {
         const article = document.createElement('article');
         article.dataset.id = item.id;
+  
+        if (readIds.includes(item.id)) {
+          article.dataset.read = 'true';
+        }
+
+        const dateEl = document.createElement('p');
+        dateEl.textContent = new Date(item.date + 'T12:00').toLocaleDateString('fi-FI');
+
+        const titleEl = document.createElement('h3');
+        titleEl.textContent = item.title ?? '';
+
+        const textEl = document.createElement('p');
+        textEl.textContent = item.text ?? '';
+
+        const readBtn = document.createElement('button');
+        readBtn.type = 'button';
+        readBtn.textContent = readIds.includes(item.id) ? 'Luettu' : 'Merkitse luetuksi';
+
+        readBtn.addEventListener('click', () => {
+          article.dataset.read = 'true';
+          readBtn.textContent = 'Luettu';
+          saveReadId(item.id);
+        });
+
+        article.append(dateEl, titleEl, textEl, readBtn);
+        articles.push(article);
       }
 
+      newsbody.replaceChildren(...articles);
     } catch (error) {
-      newsbody.textContent = 'Uutisia ei voitu päivittää.';
+      newsbody.textContent = 'Uutisia ei voitu päivittää. Jos haluat tietää ajankohtaisista tarjouksistamme, ota meihin yhteyttä!';
     }
   }
 
-  loadnews();
+  loadNews();
 }
-
 
 
 //end index

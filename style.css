@@ -66,6 +66,10 @@ button {
   font-size: var(--space-m);
 }
 
+#news article[data-read="true"] {
+  opacity: 0.55;
+}
+
 button:hover {
   background: var(--cont2);
 }

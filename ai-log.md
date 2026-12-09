@@ -30,5 +30,10 @@ Tehtävä vaikutti minusta vaikealta, joten pyysin paljon neuvoja sen suorittami
  Pyysin myös yhteenvetoa esityksen pääkohdista ja ideoista.
 
 
+ ## Live-tehtävä
+
+Tekoälyä käytettiin tehtävänannon vaatimusten selkeyttämiseen sekä projektin ja koodin rakenteen viimeistelyyn.Tekoälyä käytettiin monin tavoin projektien viimeistelyyn, virheenkorjaukseen ja testaukseen.
+
+
 
 
